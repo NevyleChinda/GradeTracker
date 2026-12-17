@@ -40,4 +40,21 @@ public class GradeCalculator
     {
         return ToLetter(percent) != "F";
     }
+
+    // Returns the largest score in the list.
+    public double Highest(List<double> scores)
+    {
+        if (scores.Count == 0)
+            throw new ArgumentException("Provide at least one score.", nameof(scores));
+
+        double highest = scores[0];
+        foreach (double score in scores)
+        {
+            if (score > highest)
+            {
+                highest = score;
+            }
+        }
+        return highest;
+    }
 }

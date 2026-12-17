@@ -90,4 +90,40 @@ public class GradeCalculatorTests
 
         Assert.Equal(expected, result);
     }
+
+    [Fact]
+    public void Highest_ReturnsLargestScore()
+    {
+        var scores = new List<double> { 72, 95, 88 };
+
+        double result = _calc.Highest(scores);
+
+        Assert.Equal(95.0, result, 2);
+    }
+
+    [Fact]
+    public void Highest_SingleScore_ReturnsThatScore()
+    {
+        var scores = new List<double> { 64.5 };
+
+        double result = _calc.Highest(scores);
+
+        Assert.Equal(64.5, result, 2);
+    }
+
+    [Fact]
+    public void Highest_HighestIsFirst_ReturnsIt()
+    {
+        var scores = new List<double> { 100, 40, 55 };
+
+        double result = _calc.Highest(scores);
+
+        Assert.Equal(100.0, result, 2);
+    }
+
+    [Fact]
+    public void Highest_EmptyList_Throws()
+    {
+        Assert.Throws<ArgumentException>(() => _calc.Highest(new List<double>()));
+    }
 }
