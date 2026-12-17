@@ -2,7 +2,11 @@
 using Xunit;
 
 namespace GradeTracker.Tests;
-
+/* Name: Nevyle Chinda
+ *Filename: GradeCalculatorTests.cs
+ * Description: This class contains unit tests for the GradeCalculator class.
+ * Date: 2026-12-16
+ */
 public class GradeCalculatorTests
 {
     // xUnit creates a brand-new copy of this class for every test,
